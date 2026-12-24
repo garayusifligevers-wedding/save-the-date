@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anne-Héloïse &amp; Farhad · Save the date</title>
+<meta name="claude:search" content="Une page save-the-date de mariage, sur fond jaune, avec la photo d'un couple dans un cadre en arche. Elle annonce la date et la ville, propose d'ajouter la date à son agenda, et les invités y laissent leur nom et leur adresse e-mail pour recevoir l'invitation. Un carton d'invitation en ligne, avec un discret motif de buta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre, élégant, beaucoup d'air.
+   IDEA: un carton d'invitation imprimé, posé sur une feuille jaune soleil.
+   PICTURE: la photo du couple en couleur dans une arche (clin d'œil aux arches d'Icherisheher), un buta doré.
+   COLOUR and TYPE: couleurs de la cravate du mariage : jaune doré, bleu, ivoire, encre marine; Cormorant + Jost.
+   LAYOUT: une colonne centrée, arche puis date, puis formulaire calme. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6d27a,#141a26);--card:light-dark(#fbf8f1,#1e2636);--ink:light-dark(#26344f,#f3ecdc);
+--soft:light-dark(#5b6b85,#a9b6cc);--gold:light-dark(#d4972c,#f0b54a);--blue:light-dark(#7193c4,#8fb0dc);--line:light-dark(#e4ddcf,#34405a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.date{font-family:Cormorant,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{min-height:100vh;display:grid;place-items:center;padding:clamp(16px,4vw,40px) 16px}
+.card{width:min(560px,100%);background:var(--card);border-radius:4px;padding:clamp(24px,5vw,40px) clamp(20px,6vw,48px) clamp(24px,5vw,36px);
+  text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -24px rgba(38,52,79,.28);position:relative;animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{display:flex;align-items:center;justify-content:center;gap:18px;font-size:22px;letter-spacing:.03em;color:var(--soft);margin:0 0 20px}
+.kicker svg{width:27px;height:36px;color:var(--gold);flex:none}.kicker svg.r{transform:scaleX(-1)}
+.arch{width:min(300px,76%);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 6px 6px;overflow:hidden;
+  outline:1px solid var(--gold);outline-offset:7px;background:#ddd}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin-top:26px}
+.sep{display:block;width:44px;height:1px;background:var(--gold);margin:16px auto 14px;border:0}
+.date{font-size:clamp(38px,8vw,52px);line-height:1;letter-spacing:.01em}
+.place{font-size:19px;margin:8px 0 0;letter-spacing:.04em}
+</style>
+<main class="wrap">
+<article class="card">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="buta">
+    <path d="M16 42C8 42 3 36 3 28 3 19 11 13 17 9c4-3 7-6 13-7-3 3-4 6-3 10 2 6 4 11 4 16 0 8-7 14-15 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16.5 36c-4.5 0-7.5-3.4-7.5-7.6 0-5 4.6-8.4 8.6-11 .6 3.5 1.8 6.6 3.4 9.6.6 1.2 1 2.4 1 3.6 0 3-2.4 5.4-5.5 5.4Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="16" cy="29" r="2" fill="currentColor"/></g></defs></svg>
+  <p class="kicker"><svg class="r" viewBox="0 0 34 44" aria-hidden="true"><use href="#buta"/></svg>Save the date<svg viewBox="0 0 34 44" aria-hidden="true"><use href="#buta"/></svg></p>
+  <div class="arch"><img src="photo.jpg" alt="Les futurs mariés, une coupe de champagne à la main" width="880" height="1100"></div>
+
+  <h1>Anne-Héloïse &amp; Farhad</h1>
+
+  <hr class="sep">
+
+  <p class="date"><time datetime="2027-07-24">24 · 07 · 2027</time></p>
+  <p class="place">Bruxelles</p>
+
+<style>
+.agenda{margin:20px 0 0}
+.agenda p{margin:0 0 10px;font-size:16px;color:var(--soft)}
+.cal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cal a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--blue);border-radius:999px;
+  color:var(--ink);text-decoration:none;font-size:15px;transition:background .2s}
+.cal a:hover{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.cal a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cal svg{width:16px;height:16px;flex:none;color:var(--blue)}
+</style>
+  <div class="agenda">
+    <p>Notez déjà la date dans votre agenda :</p>
+    <div class="cal">
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20d%E2%80%99Anne-H%C3%A9lo%C3%AFse%20et%20Farhad&amp;dates=20270724/20270725&amp;location=Bruxelles&amp;details=Invitation%20officielle%20%C3%A0%20suivre." target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="none" stroke="currentColor"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor"/></svg>Google Agenda</a>
+      <a href="save-the-date.ics" download="save-the-date.ics">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="none" stroke="currentColor"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor"/></svg>Apple / Outlook</a>
+    </div>
+  </div>
+
+<style>
+.rsvp{margin-top:26px;padding:24px clamp(16px,4vw,28px) 22px;border-radius:6px;background:light-dark(#edf2fa,#243049);border:1px solid light-dark(#cbd8ec,#3a4a6a);text-align:left}
+.rsvp h2{font-size:28px;line-height:1.1;text-align:center}
+.rsvp .intro{text-align:center;font-size:16px;margin:10px 0 18px;font-weight:400}.rsvp .intro strong{font-weight:500}
+label{display:block;font-size:14px;color:var(--soft);margin:0 0 6px}
+.field{margin-bottom:12px}
+input{width:100%;font:400 16px Jost,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);
+  border-radius:3px;padding:12px 14px;min-height:48px;transition:border-color .2s}
+input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;min-height:50px;border:0;border-radius:3px;background:var(--ink);color:var(--card);font:500 16px Jost,system-ui,sans-serif;
+  letter-spacing:.03em;cursor:pointer;margin-top:6px;transition:opacity .2s}
+button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button[disabled]{opacity:.5;cursor:wait}
+.msg{text-align:center;margin:10px 0 0;font-size:16px}.msg:empty{display:none}
+.msg.ok{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:22px}
+.msg.err{color:#b3261e}
+.demo{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+</style>
+  <section class="rsvp" aria-labelledby="rsvp-t">
+    <h2 id="rsvp-t">Laissez-nous vos coordonnées</h2>
+    <p class="intro">Nous enverrons les invitations par e&#8209;mail prochainement. Pour recevoir la vôtre, veuillez nous communiquer votre adresse e&#8209;mail ci&#8209;dessous&nbsp;:</p>
+    <form id="f" novalidate>
+      <div class="field"><label for="nom">Nom et prénom</label>
+        <input id="nom" name="nom" autocomplete="name" required placeholder="Ex. Marie et Thomas Dupont"></div>
+      <div class="field"><label for="email">Adresse e-mail (une par famille suffit)</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com"></div>
+      <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <button id="btn" type="submit">Envoyer mes coordonnées</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="demo" id="demo" hidden>Aperçu : le formulaire n'est pas encore relié, rien n'est enregistré.</p>
+    </form>
+  </section>
+</article>
+</main>
+
+<script>
+{
+  // Collez ici l'URL de votre Google Apps Script (voir LISEZMOI.md). Vide = mode aperçu.
+  const ENDPOINT = "";
+
+  const f = document.getElementById('f'), msg = document.getElementById('msg'),
+        btn = document.getElementById('btn'), demo = document.getElementById('demo');
+  if (!ENDPOINT) demo.hidden = false;
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.className = 'msg'; msg.textContent = '';
+    const nom = f.nom.value.trim(), email = f.email.value.trim();
+    if (!nom) { msg.className = 'msg err'; msg.textContent = 'Merci d’indiquer votre nom.'; f.nom.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; f.email.focus(); return; }
+    if (f.site.value) return; // piège anti-robots
+
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    try {
+      if (ENDPOINT) {
+        await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ nom, email }) });
+      } else {
+        await new Promise(r => setTimeout(r, 600));
+      }
+      f.reset();
+      msg.className = 'msg ok';
+      msg.textContent = 'Merci ' + nom.split(' ')[0] + ' ! Vous recevrez l’invitation dans quelques mois.';
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez dans un instant.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Envoyer mes coordonnées';
+    }
+  });
+}
+</script>
+</body>
+</html>
