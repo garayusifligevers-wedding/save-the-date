@@ -18,6 +18,7 @@
 --bg:light-dark(#f6d27a,#141a26);--card:light-dark(#fbf8f1,#1e2636);--ink:light-dark(#26344f,#f3ecdc);
 --soft:light-dark(#5b6b85,#a9b6cc);--gold:light-dark(#d4972c,#f0b54a);--blue:light-dark(#7193c4,#8fb0dc);--line:light-dark(#e4ddcf,#34405a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.date{font-family:Cormorant,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
@@ -27,7 +28,12 @@ h1,h2,.date{font-family:Cormorant,Georgia,serif;font-weight:400;margin:0;text-wr
 <body>
 
 <style>
-.wrap{min-height:100vh;display:grid;place-items:center;padding:clamp(16px,4vw,40px) 16px}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(14px,3vw,32px) 16px}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.langs button{width:auto;min-height:40px;margin:0;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:400 14px Jost,system-ui,sans-serif;letter-spacing:0;cursor:pointer}
+.langs button:hover{opacity:1;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.langs .code{display:none}@media(max-width:480px){.langs .full{display:none}.langs .code{display:inline}.langs button{min-width:52px;font-weight:500;letter-spacing:.04em}}
 .card{width:min(560px,100%);background:var(--card);border-radius:4px;padding:clamp(24px,5vw,40px) clamp(20px,6vw,48px) clamp(24px,5vw,36px);
   text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -24px rgba(38,52,79,.28);position:relative;animation:rise .9s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -42,20 +48,23 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin-top:26px}
 .place{font-size:19px;margin:8px 0 0;letter-spacing:.04em}
 </style>
 <main class="wrap">
+<nav class="langs" aria-label="Langue / Dil / Language / Taal">
+  <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca"><span class="full">Azərbaycanca</span><span class="code" aria-hidden="true">AZ</span></button><button type="button" data-lang="fr" lang="fr" aria-label="Français"><span class="full">Français</span><span class="code" aria-hidden="true">FR</span></button><button type="button" data-lang="en" lang="en" aria-label="English"><span class="full">English</span><span class="code" aria-hidden="true">EN</span></button><button type="button" data-lang="nl" lang="nl" aria-label="Nederlands"><span class="full">Nederlands</span><span class="code" aria-hidden="true">NL</span></button>
+</nav>
 <article class="card">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="buta">
     <path d="M16 42C8 42 3 36 3 28 3 19 11 13 17 9c4-3 7-6 13-7-3 3-4 6-3 10 2 6 4 11 4 16 0 8-7 14-15 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M16.5 36c-4.5 0-7.5-3.4-7.5-7.6 0-5 4.6-8.4 8.6-11 .6 3.5 1.8 6.6 3.4 9.6.6 1.2 1 2.4 1 3.6 0 3-2.4 5.4-5.5 5.4Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <circle cx="16" cy="29" r="2" fill="currentColor"/></g></defs></svg>
   <p class="kicker"><svg class="r" viewBox="0 0 34 44" aria-hidden="true"><use href="#buta"/></svg>Save the date<svg viewBox="0 0 34 44" aria-hidden="true"><use href="#buta"/></svg></p>
-  <div class="arch"><img src="photo.jpg" alt="Les futurs mariés, une coupe de champagne à la main" width="880" height="1100"></div>
+  <div class="arch"><img src="photo.jpg" data-i="alt" alt="Anne-Héloïse et Farhad, une coupe de champagne à la main" width="880" height="1100"></div>
 
   <h1>Anne-Héloïse &amp; Farhad</h1>
 
   <hr class="sep">
 
   <p class="date"><time datetime="2027-07-24">24 · 07 · 2027</time></p>
-  <p class="place">Bruxelles</p>
+  <p class="place" data-t="place">Bruxelles</p>
 
 <style>
 .agenda{margin:20px 0 0}
@@ -68,10 +77,10 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin-top:26px}
 .cal svg{width:16px;height:16px;flex:none;color:var(--blue)}
 </style>
   <div class="agenda">
-    <p>Notez déjà la date dans votre agenda :</p>
+    <p data-t="cal">Notez déjà la date dans votre agenda :</p>
     <div class="cal">
-      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20d%E2%80%99Anne-H%C3%A9lo%C3%AFse%20et%20Farhad&amp;dates=20270724/20270725&amp;location=Bruxelles&amp;details=Invitation%20officielle%20%C3%A0%20suivre." target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="none" stroke="currentColor"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor"/></svg>Google Agenda</a>
+      <a id="gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20d%E2%80%99Anne-H%C3%A9lo%C3%AFse%20et%20Farhad&amp;dates=20270724/20270725&amp;location=Bruxelles" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="none" stroke="currentColor"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor"/></svg><span data-t="gcal">Google Agenda</span></a>
       <a href="save-the-date.ics" download="save-the-date.ics">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="none" stroke="currentColor"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor"/></svg>Apple / Outlook</a>
     </div>
@@ -94,20 +103,32 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
 .msg.ok{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:22px}
 .msg.err{color:#b3261e}
 .demo{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+.done{text-align:center;padding:6px 0 2px;outline:0}
+.done svg{width:52px;height:52px;color:var(--gold);display:block;margin:0 auto 10px;animation:pop .5s ease-out both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.done h3{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+.done p{margin:8px 0 0;font-size:16px}
+.done .again{width:auto;min-height:44px;margin-top:16px;padding:0 18px;background:transparent;color:var(--ink);border:1px solid var(--blue);border-radius:999px;font-weight:400;font-size:15px;letter-spacing:0}
 </style>
   <section class="rsvp" aria-labelledby="rsvp-t">
-    <h2 id="rsvp-t">Laissez-nous vos coordonnées</h2>
-    <p class="intro">Nous enverrons les invitations par e&#8209;mail prochainement. Pour recevoir la vôtre, veuillez nous communiquer votre adresse e&#8209;mail ci&#8209;dessous&nbsp;:</p>
+    <h2 id="rsvp-t" data-t="h2">Laissez-nous vos coordonnées</h2>
+    <p class="intro" data-t="intro">Nous enverrons les invitations par e&#8209;mail prochainement. Pour recevoir la vôtre, veuillez nous communiquer votre adresse e&#8209;mail ci&#8209;dessous&nbsp;:</p>
     <form id="f" novalidate>
-      <div class="field"><label for="nom">Nom et prénom</label>
-        <input id="nom" name="nom" autocomplete="name" required placeholder="Ex. Marie et Thomas Dupont"></div>
-      <div class="field"><label for="email">Adresse e-mail (une par famille suffit)</label>
-        <input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com"></div>
+      <div class="field"><label for="nom" data-t="lname">Nom et prénom</label>
+        <input id="nom" name="nom" autocomplete="name" required data-p="pname" placeholder="Ex. Marie et Thomas Dupont"></div>
+      <div class="field"><label for="email" data-t="lmail">Adresse e-mail (une par famille suffit)</label>
+        <input id="email" name="email" type="email" autocomplete="email" required data-p="pmail" placeholder="vous@exemple.com"></div>
       <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
-      <button id="btn" type="submit">Envoyer mes coordonnées</button>
+      <button id="btn" type="submit" data-t="send">Envoyer mes coordonnées</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      <p class="demo" id="demo" hidden>Aperçu : le formulaire n'est pas encore relié, rien n'est enregistré.</p>
+      <p class="demo" id="demo" data-t="demo" hidden>Aperçu : le formulaire n'est pas encore relié, rien n'est enregistré.</p>
     </form>
+    <div class="done" id="done" hidden tabindex="-1">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 data-t="okT">C'est bien reçu !</h3>
+      <p id="okB"></p>
+      <button type="button" class="again" id="again" data-t="again">Inscrire une autre adresse</button>
+    </div>
   </section>
 </article>
 </main>
@@ -115,37 +136,104 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
 <script>
 {
   // Collez ici l'URL de votre Google Apps Script (voir LISEZMOI.md). Vide = mode aperçu.
-  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzYILRrdszJzAIlNte_LO3yTg2tWuAOeIjopmEozKuLCoNXiPjx1RkB8BMPDEPWXQPJ/exec";
+  const ENDPOINT = "";
 
-  const f = document.getElementById('f'), msg = document.getElementById('msg'),
-        btn = document.getElementById('btn'), demo = document.getElementById('demo');
+  const T = {
+    fr: { html:'fr', title:'Anne-Héloïse & Farhad · Save the date', alt:'Anne-Héloïse et Farhad, une coupe de champagne à la main', place:'Bruxelles',
+      cal:'Notez déjà la date dans votre agenda :', gcal:'Google Agenda', ev:'Mariage d’Anne-Héloïse et Farhad', evd:'Invitation officielle à suivre.',
+      h2:'Laissez-nous vos coordonnées',
+      intro:'Nous enverrons les invitations par e‑mail prochainement. Pour recevoir la vôtre, veuillez nous communiquer votre adresse e‑mail ci‑dessous\u00a0:',
+      lname:'Nom et prénom', pname:'Ex. Marie et Thomas Dupont', lmail:'Adresse e-mail (une par famille suffit)', pmail:'vous@exemple.com',
+      send:'Envoyer mes coordonnées', sending:'Envoi…', eName:'Merci d’indiquer votre nom.', eMail:'Cette adresse e-mail ne semble pas valide.',
+      eNet:'Oups, l’envoi n’a pas fonctionné. Réessayez dans un instant.', okT:'C’est bien reçu !',
+      okB:p=>'Merci '+p+', votre adresse e-mail est bien enregistrée. Vous recevrez l’invitation prochainement.',
+      again:'Inscrire une autre adresse', demo:'Aperçu : le formulaire n’est pas encore relié, rien n’est enregistré.' },
+    az: { html:'az', title:'Anne-Héloïse & Farhad · Save the date', alt:'Anne-Héloïse və Farhad, əllərində şampan qədəhi', place:'Brüssel',
+      cal:'Tarixi indidən təqviminizə əlavə edin:', gcal:'Google Təqvim', ev:'Anne-Héloïse və Farhadın toyu', evd:'Rəsmi dəvətnamə sonra göndəriləcək.',
+      h2:'Əlaqə məlumatlarınızı bizimlə bölüşün',
+      intro:'Tezliklə dəvətnamələri e‑poçt vasitəsilə göndərəcəyik. Dəvətnamənizi almaq üçün aşağıda e‑poçt ünvanınızı qeyd edin:',
+      lname:'Ad və soyad', pname:'Məs. Leyla və Elçin Əliyev', lmail:'E-poçt ünvanı (hər ailə üçün biri kifayətdir)', pmail:'siz@numune.az',
+      send:'Məlumatlarımı göndər', sending:'Göndərilir…', eName:'Zəhmət olmasa, adınızı yazın.', eMail:'Bu e-poçt ünvanı düzgün görünmür.',
+      eNet:'Təəssüf ki, göndərmək alınmadı. Bir azdan yenidən cəhd edin.', okT:'Məlumatlarınız qəbul olundu!',
+      okB:p=>'Təşəkkür edirik, '+p+'! E-poçt ünvanınız qeydə alındı. Dəvətnaməni tezliklə alacaqsınız.',
+      again:'Başqa ünvan əlavə et', demo:'Önizləmə: forma hələ qoşulmayıb, heç nə yadda saxlanmır.' },
+    en: { html:'en', title:'Anne-Héloïse & Farhad · Save the date', alt:'Anne-Héloïse and Farhad, each holding a glass of champagne', place:'Brussels',
+      cal:'Add the date to your calendar:', gcal:'Google Calendar', ev:'Wedding of Anne-Héloïse & Farhad', evd:'Formal invitation to follow.',
+      h2:'Leave us your details',
+      intro:'We will be sending the invitations by e‑mail soon. To receive yours, please enter your e‑mail address below:',
+      lname:'Full name', pname:'e.g. Mary and Thomas Smith', lmail:'E-mail address (one per family is enough)', pmail:'you@example.com',
+      send:'Send my details', sending:'Sending…', eName:'Please enter your name.', eMail:'This e-mail address doesn’t seem valid.',
+      eNet:'Oops, something went wrong. Please try again in a moment.', okT:'Thank you, we’ve got it!',
+      okB:p=>'Thank you '+p+', your e-mail address has been saved. You’ll receive the invitation soon.',
+      again:'Add another address', demo:'Preview: the form isn’t connected yet, nothing is saved.' },
+    nl: { html:'nl', title:'Anne-Héloïse & Farhad · Save the date', alt:'Anne-Héloïse en Farhad, elk met een glas champagne', place:'Brussel',
+      cal:'Noteer de datum alvast in uw agenda:', gcal:'Google Agenda', ev:'Huwelijk van Anne-Héloïse en Farhad', evd:'Officiële uitnodiging volgt.',
+      h2:'Laat ons uw gegevens weten',
+      intro:'Binnenkort versturen we de uitnodigingen per e‑mail. Om de uwe te ontvangen, vul hieronder uw e‑mailadres in:',
+      lname:'Voor- en achternaam', pname:'Bv. Marie en Thomas Peeters', lmail:'E-mailadres (één per gezin volstaat)', pmail:'u@voorbeeld.be',
+      send:'Mijn gegevens versturen', sending:'Bezig met versturen…', eName:'Gelieve uw naam in te vullen.', eMail:'Dit e-mailadres lijkt niet geldig.',
+      eNet:'Oeps, het versturen is mislukt. Probeer het zo meteen opnieuw.', okT:'Goed ontvangen!',
+      okB:p=>'Bedankt '+p+', uw e-mailadres is goed geregistreerd. U ontvangt binnenkort de uitnodiging.',
+      again:'Nog een adres toevoegen', demo:'Voorbeeld: het formulier is nog niet gekoppeld, er wordt niets opgeslagen.' }
+  };
+  const LANGS = ['az','fr','en','nl'];
+  let L = 'fr';
+
+  const apply = l => {
+    L = l; const t = T[l];
+    document.documentElement.lang = t.html; document.title = t.title;
+    document.querySelectorAll('[data-t]').forEach(el => { if (typeof t[el.dataset.t] === 'string') el.textContent = t[el.dataset.t]; });
+    document.querySelectorAll('[data-p]').forEach(el => { el.placeholder = t[el.dataset.p]; });
+    document.querySelector('[data-i=alt]').alt = t.alt;
+    document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t.ev)
+      + '&dates=20270724/20270725&location=' + encodeURIComponent(t.place) + '&details=' + encodeURIComponent(t.evd);
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    if (lastName) okB.textContent = t.okB(lastName);
+    msg.textContent = ''; msg.className = 'msg';
+    try { localStorage.setItem('std-lang', l); } catch (x) {}
+  };
+
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn'),
+        demo = document.getElementById('demo'), done = document.getElementById('done'), okB = document.getElementById('okB');
+  let lastName = '';
   if (!ENDPOINT) demo.hidden = false;
+
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+    apply(b.dataset.lang);
+    if (history.replaceState) history.replaceState(null, '', '#' + b.dataset.lang);
+  }));
+
+  // Langue de départ : lien (#az, #fr, #en, #nl), sinon dernier choix, sinon langue du navigateur, sinon français
+  const pick = () => {
+    const h = location.hash.slice(1).toLowerCase(); if (LANGS.includes(h)) return h;
+    try { const s = localStorage.getItem('std-lang'); if (LANGS.includes(s)) return s; } catch (x) {}
+    const n = (navigator.language || '').slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'fr';
+  };
+  apply(pick());
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1).toLowerCase(); if (LANGS.includes(h)) apply(h); });
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    msg.className = 'msg'; msg.textContent = '';
+    const t = T[L]; msg.className = 'msg'; msg.textContent = '';
     const nom = f.nom.value.trim(), email = f.email.value.trim();
-    if (!nom) { msg.className = 'msg err'; msg.textContent = 'Merci d’indiquer votre nom.'; f.nom.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; f.email.focus(); return; }
+    if (!nom) { msg.className = 'msg err'; msg.textContent = t.eName; f.nom.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'msg err'; msg.textContent = t.eMail; f.email.focus(); return; }
     if (f.site.value) return; // piège anti-robots
 
-    btn.disabled = true; btn.textContent = 'Envoi…';
+    btn.disabled = true; btn.textContent = t.sending;
     try {
-      if (ENDPOINT) {
-        await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ nom, email }) });
-      } else {
-        await new Promise(r => setTimeout(r, 600));
-      }
-      f.reset();
-      msg.className = 'msg ok';
-      msg.textContent = 'Merci ' + nom.split(' ')[0] + ' ! Vous recevrez l’invitation dans quelques mois.';
+      if (ENDPOINT) await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ nom, email, langue: L }) });
+      else await new Promise(r => setTimeout(r, 600));
+      lastName = nom.split(' ')[0];
+      okB.textContent = T[L].okB(lastName);
+      f.reset(); f.hidden = true; done.hidden = false; done.focus();
     } catch (err) {
-      msg.className = 'msg err';
-      msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez dans un instant.';
+      msg.className = 'msg err'; msg.textContent = T[L].eNet;
     } finally {
-      btn.disabled = false; btn.textContent = 'Envoyer mes coordonnées';
+      btn.disabled = false; btn.textContent = T[L].send;
     }
   });
+  document.getElementById('again').addEventListener('click', () => { done.hidden = true; f.hidden = false; lastName = ''; f.nom.focus(); });
 }
 </script>
 </body>
