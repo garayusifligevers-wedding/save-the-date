@@ -29,15 +29,20 @@ h1,h2,.date{font-family:Cormorant,Georgia,serif;font-weight:400;margin:0;text-wr
 
 <style>
 .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(14px,3vw,32px) 16px}
-.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent)}
-.langs button{width:auto;min-height:40px;margin:0;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:400 14px Jost,system-ui,sans-serif;letter-spacing:0;cursor:pointer}
-.langs button:hover{opacity:1;background:color-mix(in srgb,var(--card) 80%,transparent)}
-.langs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.langs .code{display:none}@media(max-width:480px){.langs .full{display:none}.langs .code{display:inline}.langs button{min-width:52px;font-weight:500;letter-spacing:.04em}}
+.splash{width:min(560px,100%);text-align:center;animation:rise .9s ease-out both}
+.splash .names{font-family:Cormorant,Georgia,serif;font-size:clamp(32px,7vw,44px);line-height:1.05;margin:14px 0 0;text-wrap:balance}
+.splash .when{font-family:Cormorant,Georgia,serif;font-size:24px;margin:10px 0 0}
+.splash .ask{font-size:15px;color:var(--soft);margin:22px 0 14px;line-height:1.7}
+.splash .bt{width:27px;height:36px;color:var(--gold)}
+.choices{display:grid;gap:10px;width:min(320px,100%);margin:0 auto}
+.choices button{min-height:54px;margin:0;border:1px solid var(--blue);background:var(--card);color:var(--ink);border-radius:999px;font:400 18px Jost,system-ui,sans-serif;letter-spacing:.01em}
+.choices button:hover{opacity:1;background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chg{position:absolute;top:12px;left:14px;width:auto;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--soft);font:400 13px Jost,system-ui,sans-serif;letter-spacing:.04em;display:inline-flex;align-items:center;gap:6px}
+.chg:hover{opacity:1;border-color:var(--blue);color:var(--ink)}.chg svg{width:14px;height:14px}
 .card{width:min(560px,100%);background:var(--card);border-radius:4px;padding:clamp(24px,5vw,40px) clamp(20px,6vw,48px) clamp(24px,5vw,36px);
   text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -24px rgba(38,52,79,.28);position:relative;animation:rise .9s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.kicker{display:flex;align-items:center;justify-content:center;gap:18px;font-size:22px;letter-spacing:.03em;color:var(--soft);margin:0 0 20px}
+.kicker{display:flex;align-items:center;justify-content:center;gap:18px;font-size:22px;letter-spacing:.03em;color:var(--soft);margin:34px 0 20px}
 .kicker svg{width:27px;height:36px;color:var(--gold);flex:none}.kicker svg.r{transform:scaleX(-1)}
 .arch{width:min(300px,76%);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 6px 6px;overflow:hidden;
   outline:1px solid var(--gold);outline-offset:7px;background:#ddd}
@@ -48,14 +53,24 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin-top:26px}
 .place{font-size:19px;margin:8px 0 0;letter-spacing:.04em}
 </style>
 <main class="wrap">
-<nav class="langs" aria-label="Langue / Dil / Language / Taal">
-  <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca"><span class="full">Azərbaycanca</span><span class="code" aria-hidden="true">AZ</span></button><button type="button" data-lang="fr" lang="fr" aria-label="Français"><span class="full">Français</span><span class="code" aria-hidden="true">FR</span></button><button type="button" data-lang="en" lang="en" aria-label="English"><span class="full">English</span><span class="code" aria-hidden="true">EN</span></button><button type="button" data-lang="nl" lang="nl" aria-label="Nederlands"><span class="full">Nederlands</span><span class="code" aria-hidden="true">NL</span></button>
-</nav>
-<article class="card">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="buta">
     <path d="M16 42C8 42 3 36 3 28 3 19 11 13 17 9c4-3 7-6 13-7-3 3-4 6-3 10 2 6 4 11 4 16 0 8-7 14-15 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M16.5 36c-4.5 0-7.5-3.4-7.5-7.6 0-5 4.6-8.4 8.6-11 .6 3.5 1.8 6.6 3.4 9.6.6 1.2 1 2.4 1 3.6 0 3-2.4 5.4-5.5 5.4Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <circle cx="16" cy="29" r="2" fill="currentColor"/></g></defs></svg>
+<section class="splash" id="splash" aria-label="Langue · Dil · Language · Taal">
+  <svg class="bt" viewBox="0 0 34 44" aria-hidden="true"><use href="#buta"/></svg>
+  <p class="names">Anne-Héloïse &amp; Farhad</p>
+  <p class="when">24 · 07 · 2027</p>
+  <p class="ask"><span lang="az">Dil seçin</span> · <span lang="fr">Choisissez votre langue</span><br><span lang="en">Choose your language</span> · <span lang="nl">Kies uw taal</span></p>
+  <div class="choices">
+    <button type="button" data-lang="az" lang="az">Azərbaycanca</button>
+    <button type="button" data-lang="fr" lang="fr">Français</button>
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="nl" lang="nl">Nederlands</button>
+  </div>
+</section>
+<article class="card" id="page" hidden>
+  <button type="button" class="chg" id="chg"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5" fill="none" stroke="currentColor"/></svg><span id="chgL">FR</span></button>
   <p class="kicker"><svg class="r" viewBox="0 0 34 44" aria-hidden="true"><use href="#buta"/></svg>Save the date<svg viewBox="0 0 34 44" aria-hidden="true"><use href="#buta"/></svg></p>
   <div class="arch"><img src="photo.jpg" data-i="alt" alt="Anne-Héloïse et Farhad, une coupe de champagne à la main" width="880" height="1100"></div>
 
@@ -81,7 +96,7 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin-top:26px}
     <div class="cal">
       <a id="gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20d%E2%80%99Anne-H%C3%A9lo%C3%AFse%20et%20Farhad&amp;dates=20270724/20270725&amp;location=Bruxelles" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="none" stroke="currentColor"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor"/></svg><span data-t="gcal">Google Agenda</span></a>
-      <a href="save-the-date.ics" download="save-the-date.ics">
+      <a id="ics" href="save-the-date-fr.ics" download>
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="none" stroke="currentColor"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor"/></svg>Apple / Outlook</a>
     </div>
   </div>
@@ -102,7 +117,6 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
 .msg{text-align:center;margin:10px 0 0;font-size:16px}.msg:empty{display:none}
 .msg.ok{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:22px}
 .msg.err{color:#b3261e}
-.demo{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
 .done{text-align:center;padding:6px 0 2px;outline:0}
 .done svg{width:52px;height:52px;color:var(--gold);display:block;margin:0 auto 10px;animation:pop .5s ease-out both}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
@@ -121,7 +135,6 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
       <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
       <button id="btn" type="submit" data-t="send">Envoyer mes coordonnées</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      <p class="demo" id="demo" data-t="demo" hidden>Aperçu : le formulaire n'est pas encore relié, rien n'est enregistré.</p>
     </form>
     <div class="done" id="done" hidden tabindex="-1">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -135,7 +148,7 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
 
 <script>
 {
-  // Collez ici l'URL de votre Google Apps Script (voir LISEZMOI.md). Vide = mode aperçu.
+  // URL du Google Apps Script qui enregistre les réponses dans le Google Sheet.
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbzYILRrdszJzAIlNte_LO3yTg2tWuAOeIjopmEozKuLCoNXiPjx1RkB8BMPDEPWXQPJ/exec";
 
   const T = {
@@ -147,7 +160,7 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
       send:'Envoyer mes coordonnées', sending:'Envoi…', eName:'Merci d’indiquer votre nom.', eMail:'Cette adresse e-mail ne semble pas valide.',
       eNet:'Oups, l’envoi n’a pas fonctionné. Réessayez dans un instant.', okT:'C’est bien reçu !',
       okB:p=>'Merci '+p+', votre adresse e-mail est bien enregistrée. Vous recevrez l’invitation prochainement.',
-      again:'Inscrire une autre adresse', demo:'Aperçu : le formulaire n’est pas encore relié, rien n’est enregistré.' },
+      again:'Inscrire une autre adresse' },
     az: { html:'az', title:'Anne-Héloïse & Farhad · Save the date', alt:'Anne-Héloïse və Farhad, əllərində şampan qədəhi', place:'Brüssel',
       cal:'Tarixi indidən təqviminizə əlavə edin:', gcal:'Google Təqvim', ev:'Anne-Héloïse və Farhadın toyu', evd:'Rəsmi dəvətnamə sonra göndəriləcək.',
       h2:'Əlaqə məlumatlarınızı bizimlə bölüşün',
@@ -156,7 +169,7 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
       send:'Məlumatlarımı göndər', sending:'Göndərilir…', eName:'Zəhmət olmasa, adınızı yazın.', eMail:'Bu e-poçt ünvanı düzgün görünmür.',
       eNet:'Təəssüf ki, göndərmək alınmadı. Bir azdan yenidən cəhd edin.', okT:'Məlumatlarınız qəbul olundu!',
       okB:p=>'Təşəkkür edirik, '+p+'! E-poçt ünvanınız qeydə alındı. Dəvətnaməni tezliklə alacaqsınız.',
-      again:'Başqa ünvan əlavə et', demo:'Önizləmə: forma hələ qoşulmayıb, heç nə yadda saxlanmır.' },
+      again:'Başqa ünvan əlavə et' },
     en: { html:'en', title:'Anne-Héloïse & Farhad · Save the date', alt:'Anne-Héloïse and Farhad, each holding a glass of champagne', place:'Brussels',
       cal:'Add the date to your calendar:', gcal:'Google Calendar', ev:'Wedding of Anne-Héloïse & Farhad', evd:'Formal invitation to follow.',
       h2:'Leave us your details',
@@ -165,7 +178,7 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
       send:'Send my details', sending:'Sending…', eName:'Please enter your name.', eMail:'This e-mail address doesn’t seem valid.',
       eNet:'Oops, something went wrong. Please try again in a moment.', okT:'Thank you, we’ve got it!',
       okB:p=>'Thank you '+p+', your e-mail address has been saved. You’ll receive the invitation soon.',
-      again:'Add another address', demo:'Preview: the form isn’t connected yet, nothing is saved.' },
+      again:'Add another address' },
     nl: { html:'nl', title:'Anne-Héloïse & Farhad · Save the date', alt:'Anne-Héloïse en Farhad, elk met een glas champagne', place:'Brussel',
       cal:'Noteer de datum alvast in uw agenda:', gcal:'Google Agenda', ev:'Huwelijk van Anne-Héloïse en Farhad', evd:'Officiële uitnodiging volgt.',
       h2:'Laat ons uw gegevens weten',
@@ -174,7 +187,7 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
       send:'Mijn gegevens versturen', sending:'Bezig met versturen…', eName:'Gelieve uw naam in te vullen.', eMail:'Dit e-mailadres lijkt niet geldig.',
       eNet:'Oeps, het versturen is mislukt. Probeer het zo meteen opnieuw.', okT:'Goed ontvangen!',
       okB:p=>'Bedankt '+p+', uw e-mailadres is goed geregistreerd. U ontvangt binnenkort de uitnodiging.',
-      again:'Nog een adres toevoegen', demo:'Voorbeeld: het formulier is nog niet gekoppeld, er wordt niets opgeslagen.' }
+      again:'Nog een adres toevoegen' }
   };
   const LANGS = ['az','fr','en','nl'];
   let L = 'fr';
@@ -187,30 +200,31 @@ button:hover{opacity:.88}button:focus-visible{outline:2px solid var(--gold);outl
     document.querySelector('[data-i=alt]').alt = t.alt;
     document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t.ev)
       + '&dates=20270724/20270725&location=' + encodeURIComponent(t.place) + '&details=' + encodeURIComponent(t.evd);
-    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.getElementById('ics').href = 'save-the-date-' + l + '.ics';
+    document.getElementById('chgL').textContent = l.toUpperCase();
     if (lastName) okB.textContent = t.okB(lastName);
     msg.textContent = ''; msg.className = 'msg';
-    try { localStorage.setItem('std-lang', l); } catch (x) {}
   };
 
   const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn'),
-        demo = document.getElementById('demo'), done = document.getElementById('done'), okB = document.getElementById('okB');
+        done = document.getElementById('done'), okB = document.getElementById('okB');
   let lastName = '';
-  if (!ENDPOINT) demo.hidden = false;
 
-  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
-    apply(b.dataset.lang);
-    if (history.replaceState) history.replaceState(null, '', '#' + b.dataset.lang);
-  }));
-
-  // Langue de départ : lien (#az, #fr, #en, #nl), sinon dernier choix, sinon langue du navigateur, sinon français
-  const pick = () => {
-    const h = location.hash.slice(1).toLowerCase(); if (LANGS.includes(h)) return h;
-    try { const s = localStorage.getItem('std-lang'); if (LANGS.includes(s)) return s; } catch (x) {}
-    const n = (navigator.language || '').slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'fr';
+  // Première page : choix de la langue. Un lien avec #az, #fr, #en ou #nl ouvre directement le save-the-date.
+  const splash = document.getElementById('splash'), page = document.getElementById('page');
+  const route = () => {
+    const h = location.hash.slice(1).toLowerCase();
+    if (LANGS.includes(h)) { apply(h); splash.hidden = true; page.hidden = false; }
+    else { splash.hidden = false; page.hidden = true; document.documentElement.lang = 'fr'; document.title = 'Anne-Héloïse & Farhad · Save the date'; }
+    window.scrollTo(0, 0);
   };
-  apply(pick());
-  window.addEventListener('hashchange', () => { const h = location.hash.slice(1).toLowerCase(); if (LANGS.includes(h)) apply(h); });
+  document.querySelectorAll('.choices button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.lang; }));
+  document.getElementById('chg').addEventListener('click', () => {
+    if (history.pushState) { history.pushState(null, '', location.pathname + location.search); route(); } else location.hash = '';
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+  route();
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
